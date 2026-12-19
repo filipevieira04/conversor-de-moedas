@@ -1,4 +1,5 @@
 import customtkinter
+import requests
 from pegar_cotacao import pegar_cotacao
 from pegar_listas import pegar_listas
 
@@ -37,8 +38,13 @@ def conversao():
         resposta.configure(text="Combinação não disponível para conversão")
 
     else:
-        resposta.configure(text=f"{pegar_cotacao(moeda1, moeda2)}")
-        
+        try:
+            resposta.configure(text=f"{pegar_cotacao(moeda1, moeda2)}")
+            
+        except requests.exceptions.RequestException:
+            resposta.configure(text="Erro de conexão. Tente novamente.")
+            # trata caso mais comum (sem internet)
+            
 
 botao_converter = customtkinter.CTkButton(janela, text="Converter", command=conversao)
 
