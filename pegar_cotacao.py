@@ -1,8 +1,8 @@
-"""
 import requests
 
-link = 
-requisicao = requests.get(link)
+def pegar_cotacao(moeda_origem, moeda_destino):
+    link = f"https://economia.awesomeapi.com.br/json/last/{moeda_origem}-{moeda_destino}"
+    requisicao = requests.get(link, timeout=10)
 
-print(requisicao.json()[][])
-"""
+    cotacao = requisicao.json()[f"{moeda_origem}{moeda_destino}"]["bid"]
+    return cotacao
