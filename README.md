@@ -2,8 +2,6 @@
 
 Este repositório contém um conversor de moedas com interface gráfica, que consulta a cotação atual entre duas moedas escolhidas pelo usuário.
 
-Este programa foi feito na linguagem Python.
-
 ## Como rodar o projeto
 
 1. Instale o [Python](https://www.python.org/downloads/) 3.8 ou superior.
